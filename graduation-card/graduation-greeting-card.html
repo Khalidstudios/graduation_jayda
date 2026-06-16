@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ألف مبروك التخرج</title>
+  <style>
+    :root {
+      --ink: #10131a;
+      --muted: rgba(28, 33, 43, 0.64);
+      --line: rgba(16, 19, 26, 0.14);
+      --glass: rgba(255, 255, 255, 0.58);
+      --gold: #d8b45f;
+      --silver: #e7e9ee;
+      --blue: #dfeefe;
+      --rose: #f7dfe5;
+      --mint: #e2f3eb;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+    }
+
+    body {
+      overflow: hidden;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+        "Segoe UI", "Noto Sans Arabic", "Helvetica Neue", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 22% 18%, rgba(255, 255, 255, 0.98) 0 10%, transparent 34%),
+        radial-gradient(circle at 82% 16%, rgba(223, 238, 254, 0.74) 0 12%, transparent 36%),
+        linear-gradient(135deg, #fbfcff 0%, #f4f7fb 46%, #fff8f5 100%);
+    }
+
+    button {
+      border: 0;
+      font: inherit;
+    }
+
+    .card {
+      position: relative;
+      width: 100vw;
+      height: 100svh;
+      min-height: 620px;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .card::before {
+      position: absolute;
+      inset: -8%;
+      z-index: -3;
+      content: "";
+      background:
+        linear-gradient(rgba(255, 255, 255, 0.76), rgba(255, 255, 255, 0.88)),
+        url("elementary.png") center / cover no-repeat;
+      opacity: 0.2;
+      filter: saturate(0.82) blur(1px);
+      transform: scale(1.03);
+      transition: opacity 1100ms var(--ease), filter 1100ms var(--ease);
+    }
+
+    .card.is-celebrating::before {
+      opacity: 0.08;
+      filter: saturate(0.58) blur(10px);
+    }
+
+    .screen {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      padding: clamp(22px, 4vw, 60px);
+      transition:
+        opacity 900ms var(--ease),
+        transform 900ms var(--ease),
+        filter 900ms var(--ease);
+    }
+
+    .journey-screen {
+      place-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(16px) scale(0.988);
+      filter: blur(14px);
+    }
+
+    .celebration-screen {
+      grid-template-rows: 1fr auto;
+      gap: clamp(22px, 4vw, 44px);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(16px) scale(0.988);
+      filter: blur(18px);
+    }
+
+    .card.is-entered .landing-screen {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-18px) scale(1.012);
+      filter: blur(18px);
+    }
+
+    .card.is-entered .journey-screen {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+
+    .card.is-celebrating .journey-screen {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(1.018);
+      filter: blur(20px);
+    }
+
+    .card.is-celebrating .celebration-screen {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+
+    .landing-screen {
+      place-items: center;
+      z-index: 4;
+    }
+
+    .landing-content {
+      display: grid;
+      justify-items: center;
+      gap: clamp(18px, 3.6vw, 32px);
+      width: min(820px, 92vw);
+      text-align: center;
+    }
+
+    .student-name {
+      margin: 0;
+      color: rgba(16, 19, 26, 0.78);
+      font-size: clamp(2.6rem, 7.2vw, 6.2rem);
+      font-weight: 820;
+      letter-spacing: 0;
+      line-height: 1;
+      text-shadow: 0 22px 70px rgba(16, 24, 40, 0.1);
+    }
+
+    .landing-title {
+      margin: 0;
+      color: rgba(16, 19, 26, 0.84);
+      font-size: clamp(2.2rem, 6.2vw, 5.2rem);
+      font-weight: 780;
+      letter-spacing: 0;
+      line-height: 1.1;
+      text-wrap: balance;
+    }
+
+    .landing-note {
+      width: min(520px, 84vw);
+      margin: 0;
+      color: rgba(28, 33, 43, 0.52);
+      font-size: clamp(1rem, 2vw, 1.22rem);
+      font-weight: 450;
+      line-height: 1.8;
+      text-wrap: balance;
+    }
+
+    .school-scene {
+      position: relative;
+      width: min(620px, 88vw);
+      height: clamp(330px, 48vw, 430px);
+      border-radius: 38px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.38)),
+        linear-gradient(140deg, rgba(223, 238, 254, 0.42), rgba(255, 248, 245, 0.58));
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.86),
+        0 34px 86px rgba(16, 24, 40, 0.1);
+      overflow: hidden;
+    }
+
+    .school-scene::before {
+      position: absolute;
+      right: 14%;
+      bottom: 48px;
+      width: 72%;
+      height: 48%;
+      border-radius: 24px 24px 12px 12px;
+      content: "";
+      background:
+        linear-gradient(90deg, rgba(16, 19, 26, 0.08) 1px, transparent 1px) 0 0 / 25% 100%,
+        linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(247, 249, 252, 0.86));
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.9),
+        0 18px 44px rgba(16, 24, 40, 0.08);
+    }
+
+    .school-scene::after {
+      position: absolute;
+      right: 27%;
+      bottom: 0;
+      width: 46%;
+      height: 55px;
+      border-radius: 999px 999px 0 0;
+      content: "";
+      background: rgba(16, 19, 26, 0.07);
+      filter: blur(14px);
+    }
+
+    .roof {
+      position: absolute;
+      right: 17%;
+      bottom: 248px;
+      width: 66%;
+      height: 58px;
+      border-radius: 18px 18px 10px 10px;
+      background: linear-gradient(135deg, rgba(35, 44, 58, 0.18), rgba(35, 44, 58, 0.08));
+      clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    }
+
+    .window {
+      position: absolute;
+      bottom: 130px;
+      width: 54px;
+      height: 48px;
+      border-radius: 14px;
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.82), rgba(223, 238, 254, 0.64));
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.92),
+        0 0 0 1px rgba(16, 19, 26, 0.06);
+    }
+
+    .window.one {
+      right: 25%;
+    }
+
+    .window.two {
+      right: 39%;
+    }
+
+    .window.three {
+      left: 25%;
+    }
+
+    .door-button {
+      position: absolute;
+      right: 50%;
+      bottom: 48px;
+      width: 96px;
+      height: 148px;
+      padding: 0;
+      border-radius: 24px 24px 12px 12px;
+      background: transparent;
+      cursor: pointer;
+      transform: translateX(50%);
+    }
+
+    .door-button::before {
+      position: absolute;
+      inset: 16px 14px 8px 32px;
+      border-radius: 18px 18px 8px 8px;
+      content: "";
+      background: radial-gradient(circle at 45% 45%, rgba(255, 244, 200, 0.95), rgba(216, 180, 95, 0.28) 45%, transparent 72%);
+      filter: blur(12px);
+      opacity: 0.88;
+      animation: door-glow 2.8s ease-in-out infinite;
+    }
+
+    .door-panel {
+      position: absolute;
+      inset: 0;
+      border-radius: 24px 24px 12px 12px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(235, 239, 245, 0.72));
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.92),
+        0 16px 36px rgba(16, 24, 40, 0.12);
+      transform: perspective(360px) rotateY(-13deg);
+      transform-origin: left center;
+      transition: transform 420ms var(--ease), box-shadow 420ms var(--ease);
+    }
+
+    .door-panel::after {
+      position: absolute;
+      top: 72px;
+      right: 17px;
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      content: "";
+      background: rgba(16, 19, 26, 0.35);
+    }
+
+    .door-button:hover .door-panel,
+    .door-button:focus-visible .door-panel {
+      transform: perspective(360px) rotateY(-22deg);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.94),
+        0 22px 46px rgba(16, 24, 40, 0.16);
+    }
+
+    .door-button:focus-visible {
+      outline: 0;
+    }
+
+    .door-button:focus-visible .door-panel {
+      outline: 2px solid rgba(216, 180, 95, 0.55);
+      outline-offset: 8px;
+    }
+
+    .stage-wrap {
+      position: relative;
+      width: min(1060px, 94vw);
+      height: min(650px, 72svh);
+      min-height: 470px;
+    }
+
+    .stage-label {
+      position: absolute;
+      top: 0;
+      right: 50%;
+      transform: translateX(50%);
+      color: rgba(16, 19, 26, 0.5);
+      font-size: clamp(0.95rem, 1.8vw, 1.08rem);
+      font-weight: 520;
+      letter-spacing: 0;
+      text-align: center;
+    }
+
+    .stage-label strong {
+      display: block;
+      margin-top: 8px;
+      color: rgba(16, 19, 26, 0.82);
+      font-size: clamp(1.9rem, 4.6vw, 3.9rem);
+      font-weight: 760;
+      line-height: 1.14;
+    }
+
+    .book-field {
+      position: absolute;
+      inset: 0;
+    }
+
+    .book {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: clamp(112px, 15vw, 178px);
+      aspect-ratio: 0.72;
+      padding: 0;
+      border-radius: 22px;
+      background: transparent;
+      cursor: pointer;
+      transform: translate(-50%, -50%);
+      animation: drift var(--duration) var(--ease) infinite;
+      animation-delay: var(--delay);
+      filter: drop-shadow(0 28px 34px rgba(16, 24, 40, 0.17));
+      transition: filter 260ms ease;
+      will-change: transform, opacity, filter;
+    }
+
+    .book::before {
+      position: absolute;
+      inset: -13px;
+      z-index: -1;
+      border-radius: 30px;
+      content: "";
+      background: rgba(255, 255, 255, 0.2);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.72),
+        0 0 0 1px rgba(255, 255, 255, 0.34);
+      opacity: 0;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      transition: opacity 260ms ease, transform 260ms ease;
+    }
+
+    .book img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 18px;
+      object-fit: cover;
+      background: #fff;
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.42),
+        0 1px 0 rgba(255, 255, 255, 0.55);
+    }
+
+    .book:hover,
+    .book:focus-visible {
+      outline: 0;
+      filter: drop-shadow(0 34px 46px rgba(16, 24, 40, 0.22));
+    }
+
+    .book:hover::before,
+    .book:focus-visible::before {
+      opacity: 1;
+      transform: scale(1.02);
+    }
+
+    .book.is-dissolving {
+      pointer-events: none;
+      animation: dissolve 620ms var(--ease) forwards;
+    }
+
+    .audio-button {
+      position: fixed;
+      top: max(18px, env(safe-area-inset-top));
+      left: max(18px, env(safe-area-inset-left));
+      z-index: 20;
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      color: rgba(16, 19, 26, 0.72);
+      background: rgba(255, 255, 255, 0.48);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.78),
+        0 16px 34px rgba(16, 24, 40, 0.08);
+      backdrop-filter: blur(22px) saturate(150%);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      cursor: pointer;
+      transition: transform 200ms ease, color 200ms ease, background 200ms ease;
+    }
+
+    .audio-button:hover,
+    .audio-button:focus-visible {
+      outline: 0;
+      color: #10131a;
+      background: rgba(255, 255, 255, 0.68);
+      transform: translateY(-1px);
+    }
+
+    .audio-button svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+
+    .celebration-copy {
+      align-self: center;
+      justify-self: center;
+      width: min(1120px, 94vw);
+      padding-top: clamp(30px, 8vh, 84px);
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0;
+      color: transparent;
+      font-size: clamp(3.25rem, 9.5vw, 8.7rem);
+      font-weight: 850;
+      letter-spacing: 0;
+      line-height: 1.08;
+      text-wrap: balance;
+      background: linear-gradient(110deg, #0d1118 0%, #303747 47%, #a17b24 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      text-shadow: 0 24px 70px rgba(16, 24, 40, 0.12);
+    }
+
+    .subtext {
+      width: min(780px, 90vw);
+      margin: clamp(20px, 3.5vw, 34px) auto 0;
+      color: var(--muted);
+      font-size: clamp(1.08rem, 2.1vw, 1.48rem);
+      font-weight: 440;
+      line-height: 1.9;
+      text-wrap: balance;
+    }
+
+    .timeline-panel {
+      position: relative;
+      justify-self: center;
+      width: min(1120px, 94vw);
+      padding: 0 0 clamp(20px, 3.4vw, 36px);
+    }
+
+    .timeline-title {
+      margin: 0 0 18px;
+      color: rgba(16, 19, 26, 0.48);
+      font-size: 0.92rem;
+      font-weight: 560;
+      text-align: center;
+    }
+
+    .timeline {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: clamp(12px, 2.5vw, 30px);
+      direction: rtl;
+      align-items: start;
+    }
+
+    .timeline::before {
+      position: absolute;
+      top: 22px;
+      right: 16.6%;
+      left: 16.6%;
+      height: 1px;
+      content: "";
+      background: linear-gradient(90deg, transparent, rgba(16, 19, 26, 0.23), transparent);
+    }
+
+    .milestone {
+      position: relative;
+      display: grid;
+      justify-items: center;
+      gap: 12px;
+      min-width: 0;
+      color: rgba(16, 19, 26, 0.72);
+      text-align: center;
+    }
+
+    .dot {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      background:
+        radial-gradient(circle at 35% 32%, #ffffff 0 18%, transparent 19%),
+        linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.46));
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.82),
+        0 0 0 1px rgba(16, 19, 26, 0.08),
+        0 14px 30px rgba(16, 24, 40, 0.08);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .milestone p {
+      max-width: 300px;
+      margin: 0;
+      padding: 13px 16px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.48);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.72),
+        0 16px 34px rgba(16, 24, 40, 0.07);
+      font-size: clamp(0.92rem, 1.35vw, 1.04rem);
+      font-weight: 520;
+      line-height: 1.72;
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      transition: transform 220ms ease, background 220ms ease;
+    }
+
+    .milestone:hover p {
+      background: rgba(255, 255, 255, 0.62);
+      transform: translateY(-2px);
+    }
+
+    .particle,
+    .confetti {
+      position: fixed;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    .particle {
+      left: var(--x);
+      top: var(--y);
+      z-index: 9;
+      width: var(--s);
+      height: var(--s);
+      border-radius: 999px;
+      background: radial-gradient(circle, #fff 0 18%, var(--c) 48%, transparent 74%);
+      box-shadow: 0 0 18px rgba(255, 255, 255, 0.86), 0 0 22px rgba(216, 180, 95, 0.36);
+      animation: particle 850ms var(--ease) forwards;
+    }
+
+    .confetti-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      overflow: hidden;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 900ms ease;
+    }
+
+    .card.is-celebrating .confetti-layer {
+      opacity: 1;
+    }
+
+    .confetti {
+      left: var(--left);
+      top: -9vh;
+      z-index: 2;
+      width: var(--w);
+      height: var(--h);
+      border-radius: var(--r);
+      background: var(--c);
+      box-shadow: 0 12px 26px rgba(16, 24, 40, 0.08);
+      opacity: 0.72;
+      animation: confetti var(--d) linear var(--delay) infinite;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @keyframes drift {
+      0%,
+      100% {
+        transform: translate(-50%, -50%) translate3d(0, 0, 0) rotate(var(--rot));
+      }
+
+      40% {
+        transform: translate(-50%, -50%) translate3d(16px, -20px, 0) rotate(calc(var(--rot) + 1.6deg));
+      }
+
+      72% {
+        transform: translate(-50%, -50%) translate3d(-12px, 15px, 0) rotate(calc(var(--rot) - 1.2deg));
+      }
+    }
+
+    @keyframes dissolve {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1) rotate(var(--rot));
+        filter: drop-shadow(0 28px 34px rgba(16, 24, 40, 0.17)) blur(0) brightness(1);
+      }
+
+      72% {
+        opacity: 0.36;
+        transform: translate(-50%, -50%) scale(1.14) rotate(calc(var(--rot) + 2deg));
+        filter: drop-shadow(0 32px 42px rgba(216, 180, 95, 0.18)) blur(8px) brightness(1.5);
+      }
+
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(1.32) rotate(calc(var(--rot) + 4deg));
+        filter: drop-shadow(0 0 26px rgba(255, 255, 255, 0.6)) blur(18px) brightness(1.9);
+      }
+    }
+
+    @keyframes particle {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.18);
+      }
+
+      16% {
+        opacity: 1;
+      }
+
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0.04);
+      }
+    }
+
+    @keyframes confetti {
+      from {
+        transform: translate3d(0, -12vh, 0) rotate(0deg);
+      }
+
+      to {
+        transform: translate3d(var(--drift), 112vh, 0) rotate(var(--spin));
+      }
+    }
+
+    @keyframes door-glow {
+      0%,
+      100% {
+        opacity: 0.62;
+        transform: scale(0.96);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scale(1.08);
+      }
+    }
+
+    @media (max-width: 760px) {
+      .card {
+        min-height: 700px;
+      }
+
+      .school-scene {
+        height: 340px;
+        border-radius: 30px;
+      }
+
+      .roof {
+        bottom: 210px;
+      }
+
+      .window {
+        bottom: 112px;
+        width: 42px;
+        height: 40px;
+        border-radius: 12px;
+      }
+
+      .door-button {
+        bottom: 42px;
+        width: 78px;
+        height: 126px;
+      }
+
+      .stage-wrap {
+        height: 74svh;
+        min-height: 530px;
+      }
+
+      .book {
+        width: clamp(96px, 25vw, 132px);
+      }
+
+      .timeline {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .timeline::before {
+        top: 20px;
+        right: 50%;
+        left: auto;
+        width: 1px;
+        height: calc(100% - 62px);
+        background: linear-gradient(180deg, rgba(16, 19, 26, 0.22), transparent);
+      }
+
+      .milestone {
+        grid-template-columns: 44px minmax(0, 1fr);
+        justify-items: stretch;
+        align-items: center;
+        text-align: right;
+      }
+
+      .milestone p {
+        max-width: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .screen,
+      .door-button::before,
+      .book,
+      .particle,
+      .confetti,
+      .confetti-layer {
+        animation-duration: 1ms !important;
+        transition-duration: 1ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card" aria-live="polite">
+    <audio id="music" src="music.mp3" loop preload="auto"></audio>
+    <audio id="page-turn" src="page-turn.mp3" preload="auto"></audio>
+    <audio id="door-open" src="door-open.mp3" preload="auto"></audio>
+
+    <button class="audio-button" type="button" aria-label="تشغيل أو كتم الموسيقى" title="الموسيقى">
+      <svg class="icon-sound" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 9.5v5h3.8L13 19V5L7.8 9.5H4Z"></path>
+        <path class="wave" d="M16 9c1.2 1.8 1.2 4.2 0 6"></path>
+        <path class="wave" d="M18.7 6.6c2.5 3.2 2.5 7.6 0 10.8"></path>
+      </svg>
+    </button>
+
+    <section class="screen landing-screen" aria-label="بوابة المدرسة">
+      <div class="landing-content">
+        <p class="student-name">جيداء</p>
+        <div class="school-scene">
+          <span class="roof"></span>
+          <span class="window one"></span>
+          <span class="window two"></span>
+          <span class="window three"></span>
+          <button class="door-button" type="button" aria-label="الدخول إلى الكتب">
+            <span class="door-panel"></span>
+          </button>
+        </div>
+        <div>
+          <h1 class="landing-title">اول يوم دراسي     </h1>
+          <p class="landing-note">في مدرسة الخامسة فصول نور   </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen journey-screen" aria-label="رحلة التخرج">
+      <div class="stage-wrap">
+        <div class="stage-label" aria-live="polite">
+          <span id="stage-kicker">المرحلة الأولى</span>
+          <strong id="stage-title">المدرسة الابتدائية</strong>
+        </div>
+        <div class="book-field" aria-label="كتب المسيرة التعليمية"></div>
+      </div>
+    </section>
+
+    <section class="screen celebration-screen" aria-label="تهنئة النجاح والتخرج">
+      <div class="celebration-copy">
+        <h1>ألف مبروك النجاح والتخرج جيداءءءء! 🎉🎓</h1>
+        <p class="subtext">
+           مبروك يا عيوني التخرج ومن نجاح الى نجاح يارب ونشوفك دكتورة المستقبل، فخور فيك يا جيداء الله يوفقك ويسعدك ويحقق لك كل ما تتمنينه ❤️
+        </p>
+      </div>
+
+      <section class="timeline-panel" aria-label="المسيرة كاملة">
+        <p class="timeline-title">المسيرة كاملة</p>
+        <div class="timeline">
+          <article class="milestone">
+            <span class="dot" aria-hidden="true"></span>
+            <p>المدرسة الابتدائية: الخامسة فصول نور</p>
+          </article>
+          <article class="milestone">
+            <span class="dot" aria-hidden="true"></span>
+            <p>المدرسة المتوسطة: بنت نعمان</p>
+          </article>
+          <article class="milestone">
+            <span class="dot" aria-hidden="true"></span>
+            <p>المدرسة الثانوية: الثالثة</p>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <div class="confetti-layer" aria-hidden="true"></div>
+  </main>
+
+  <script>
+    const stages = [
+      {
+        kicker: "المرحلة الأولى",
+        title: "المدرسة الابتدائية",
+        books: ["1.png", "2.png"],
+        layout: [
+          { x: 36, y: 57, rot: -7, duration: 7.6, delay: -1.3 },
+          { x: 64, y: 40, rot: 6, duration: 8.3, delay: -3.1 }
+        ]
+      },
+      {
+        kicker: "المرحلة الثانية",
+        title: "المدرسة المتوسطة",
+        books: ["3.png", "4.png", "10.png"],
+        layout: [
+          { x: 24, y: 59, rot: -5, duration: 8.1, delay: -2.2 },
+          { x: 50, y: 38, rot: 4, duration: 7.4, delay: -0.7 },
+          { x: 76, y: 58, rot: -2, duration: 8.8, delay: -3.6 }
+        ]
+      },
+      {
+        kicker: "المرحلة الثالثة",
+        title: "المدرسة الثانوية",
+        books: ["6.png", "7.png", "8.png"],
+        layout: [
+          { x: 24, y: 58, rot: 4, duration: 7.8, delay: -2.7 },
+          { x: 50, y: 40, rot: -4, duration: 8.5, delay: -1 },
+          { x: 76, y: 58, rot: 5, duration: 7.2, delay: -4.1 }
+        ]
+      }
+    ];
+
+    const card = document.querySelector(".card");
+    const field = document.querySelector(".book-field");
+    const landingDoor = document.querySelector(".door-button");
+    const kicker = document.querySelector("#stage-kicker");
+    const stageTitle = document.querySelector("#stage-title");
+    const music = document.querySelector("#music");
+    const pageTurn = document.querySelector("#page-turn");
+    const doorOpen = document.querySelector("#door-open");
+    const audioButton = document.querySelector(".audio-button");
+    const confettiLayer = document.querySelector(".confetti-layer");
+    const particleColors = ["#ffffff", "#f8df9b", "#d8b45f", "#f7f2df", "#eef3ff"];
+    const confettiColors = ["#d8b45f", "#f4e0a5", "#e7e9ee", "#ffffff", "#dfeefe", "#f7dfe5", "#e2f3eb"];
+
+    let stageIndex = 0;
+    let dissolvedInStage = 0;
+    let soundStarted = false;
+    let confettiCreated = false;
+
+    document.addEventListener("pointerdown", startMusicOnce, { once: true, capture: true });
+    landingDoor.addEventListener("click", enterJourney);
+    audioButton.addEventListener("click", toggleAudio);
+
+    renderStage(0);
+
+    function renderStage(index) {
+      const stage = stages[index];
+      stageIndex = index;
+      dissolvedInStage = 0;
+      kicker.textContent = stage.kicker;
+      stageTitle.textContent = stage.title;
+      field.replaceChildren();
+
+      stage.books.forEach((source, bookIndex) => {
+        const config = stage.layout[bookIndex];
+        const button = document.createElement("button");
+        const image = document.createElement("img");
+
+        button.className = "book";
+        button.type = "button";
+        button.setAttribute("aria-label", `إخفاء كتاب ${bookIndex + 1}`);
+        button.style.setProperty("--x", `${config.x}%`);
+        button.style.setProperty("--y", `${config.y}%`);
+        button.style.setProperty("--rot", `${config.rot}deg`);
+        button.style.setProperty("--duration", `${config.duration}s`);
+        button.style.setProperty("--delay", `${config.delay}s`);
+
+        image.src = source;
+        image.alt = "";
+        image.draggable = false;
+
+        button.appendChild(image);
+        button.addEventListener("click", () => dissolveBook(button), { once: true });
+        button.addEventListener("animationend", handleBookAnimationEnd);
+        field.appendChild(button);
+      });
+    }
+
+    function dissolveBook(book) {
+      book.disabled = true;
+      playPageTurn();
+      createParticles(book);
+      book.classList.add("is-dissolving");
+      window.setTimeout(() => finishDissolvedBook(book), 760);
+    }
+
+    function enterJourney() {
+      playDoorOpen();
+      card.classList.add("is-entered");
+    }
+
+    function handleBookAnimationEnd(event) {
+      if (event.animationName !== "dissolve") {
+        return;
+      }
+
+      finishDissolvedBook(event.currentTarget);
+    }
+
+    function finishDissolvedBook(book) {
+      if (book.dataset.finished === "true") {
+        return;
+      }
+
+      book.dataset.finished = "true";
+      book.remove();
+      dissolvedInStage += 1;
+
+      if (dissolvedInStage < stages[stageIndex].books.length) {
+        return;
+      }
+
+      if (stageIndex < stages.length - 1) {
+        window.setTimeout(() => renderStage(stageIndex + 1), 380);
+      } else {
+        window.setTimeout(revealCelebration, 280);
+      }
+    }
+
+    function revealCelebration() {
+      createConfetti();
+      card.classList.add("is-celebrating");
+    }
+
+    async function startMusicOnce() {
+      if (soundStarted) {
+        return;
+      }
+
+      soundStarted = true;
+      music.volume = 0.42;
+
+      try {
+        await music.play();
+      } catch (error) {
+        soundStarted = false;
+      }
+
+      syncAudioIcon();
+    }
+
+    async function toggleAudio(event) {
+      event.stopPropagation();
+
+      if (music.paused) {
+        soundStarted = true;
+        music.muted = false;
+        try {
+          await music.play();
+        } catch (error) {
+          return;
+        }
+      } else {
+        music.muted = !music.muted;
+      }
+
+      syncAudioIcon();
+    }
+
+    function syncAudioIcon() {
+      const waves = audioButton.querySelectorAll(".wave");
+      const active = !music.paused && !music.muted;
+      waves.forEach((wave) => {
+        wave.style.opacity = active ? "1" : "0";
+      });
+      audioButton.setAttribute("aria-pressed", String(active));
+    }
+
+    function playPageTurn() {
+      pageTurn.currentTime = 0;
+      pageTurn.volume = 0.55;
+      pageTurn.play().catch(() => {});
+    }
+
+    function playDoorOpen() {
+      doorOpen.currentTime = 0;
+      doorOpen.volume = 0.72;
+      doorOpen.play().catch(() => {});
+    }
+
+    function createParticles(source) {
+      const rect = source.getBoundingClientRect();
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
+
+      for (let index = 0; index < 34; index += 1) {
+        const particle = document.createElement("span");
+        const angle = (Math.PI * 2 * index) / 34 + random(-0.18, 0.18);
+        const distance = random(42, 142);
+
+        particle.className = "particle";
+        particle.style.setProperty("--x", `${x}px`);
+        particle.style.setProperty("--y", `${y}px`);
+        particle.style.setProperty("--tx", `${Math.cos(angle) * distance}px`);
+        particle.style.setProperty("--ty", `${Math.sin(angle) * distance}px`);
+        particle.style.setProperty("--s", `${random(3, 8)}px`);
+        particle.style.setProperty("--c", particleColors[index % particleColors.length]);
+        particle.addEventListener("animationend", () => particle.remove(), { once: true });
+        document.body.appendChild(particle);
+      }
+    }
+
+    function createConfetti() {
+      if (confettiCreated) {
+        return;
+      }
+
+      confettiCreated = true;
+
+      for (let index = 0; index < 76; index += 1) {
+        const piece = document.createElement("span");
+        const round = Math.random() > 0.68;
+
+        piece.className = "confetti";
+        piece.style.setProperty("--left", `${random(0, 100)}%`);
+        piece.style.setProperty("--w", `${random(5, 10)}px`);
+        piece.style.setProperty("--h", `${round ? random(5, 9) : random(12, 24)}px`);
+        piece.style.setProperty("--r", round ? "999px" : "3px");
+        piece.style.setProperty("--c", confettiColors[index % confettiColors.length]);
+        piece.style.setProperty("--d", `${random(8, 15)}s`);
+        piece.style.setProperty("--delay", `${random(-15, 0)}s`);
+        piece.style.setProperty("--drift", `${random(-60, 60)}px`);
+        piece.style.setProperty("--spin", `${random(220, 820)}deg`);
+        confettiLayer.appendChild(piece);
+      }
+    }
+
+    function random(min, max) {
+      return min + Math.random() * (max - min);
+    }
+  </script>
+</body>
+</html>
